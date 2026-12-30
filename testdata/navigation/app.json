@@ -1,0 +1,1 @@
+{"pages":["pages/index","pages/other","pages/detail","pages/more"],"window":{"navigationBarTitleText":"MiniPilot navigation"},"tabBar":{"list":[{"pagePath":"pages/index","text":"Home"},{"pagePath":"pages/other","text":"Other"}]}}

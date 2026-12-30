@@ -1,0 +1,1 @@
+[["tab","/pages/other"],["assert","page","/pages/other"],["pages"],["navigate","/pages/detail?id=42"],["assert","page","/pages/detail"],["pages"],["redirect","/pages/more"],["assert","page","/pages/more"],["pages"],["back"],["assert","page","/pages/other"],["relaunch","/pages/index"],["assert","page","/pages/index"],["pages"]]

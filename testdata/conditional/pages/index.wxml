@@ -1,0 +1,1 @@
+<view id="root"><button id="request" bindtap="request">Fetch</button><text wx:if="{{busy}}" id="loading">Loading</text><text id="result">{{result}}</text><block wx:for="{{[1,2]}}" wx:key="*this"><button>Row {{item}}</button></block></view>

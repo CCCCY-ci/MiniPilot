@@ -1,0 +1,15 @@
+[
+  ["wait","#root"],
+  ["assert","page","/pages/index"],
+  ["assert","exists","#add"],
+  ["assert","data","count","0"],
+  ["trace","start"],
+  ["fill","#name","Agent"],
+  ["click","#add"],
+  ["assert","text","#count","1 Agent"],
+  ["assert","data","count","1"],
+  ["scroll","#list","450"],
+  ["screenshot","acceptance.png"],
+  ["assert","no-errors"],
+  ["trace","stop"]
+]

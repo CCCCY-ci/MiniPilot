@@ -1,0 +1,7 @@
+<view class="panel">
+  <input id="name" placeholder="Name" bindinput="edit"/>
+  <button id="pad" bindtap="tap" bindlongpress="hold" bindtouchstart="start" catchtouchmove="move" bindtouchend="end">Touch here</button>
+  <button id="net" bindtap="probe">Read network</button>
+  <text>{{taps}} taps / {{holds}} holds / {{moves}} moves / {{delta}}px</text>
+  <text>{{network}}</text>
+</view>

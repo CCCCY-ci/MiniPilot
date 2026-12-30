@@ -1,0 +1,1 @@
+<view id="root"><input id="name" placeholder="Name" bindinput="edit"/><button id="add" bindtap="add">Add</button><text id="count">{{count}} {{name}}</text><scroll-view id="list" scroll-y style="height:100px"><view style="height:500px">Scroll</view><text>End</text></scroll-view></view>

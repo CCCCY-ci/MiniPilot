@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: go mod download
+      - run: go mod verify
+      - name: Check Go formatting
+        shell: pwsh
+        run: |
+          $files = gofmt -l main.go internal skills/embed.go tests
+          if ($LASTEXITCODE -ne 0 -or $files) { throw "Check gofmt output $files" }
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: python -m unittest discover -s scripts
+      - run: python scripts/privacy.py
+      - name: Build archives and verify isolated installs
+        run: python scripts/package.py
+      - name: Compare source ZIP with Git
+        shell: python
+        run: |
+          from pathlib import Path
+          from subprocess import check_output
+          from zipfile import ZipFile
+          tracked = set(check_output(["git", "ls-files", "-z"]).decode().rstrip("\0").split("\0"))
+          with ZipFile(next(Path(".local").glob("*-source.zip"))) as archive:
+              if set(archive.namelist()) != tracked:
+                  raise SystemExit("Source ZIP and tracked files differ")
+              if any(archive.read(name) != Path(name).read_bytes() for name in tracked):
+                  raise SystemExit("Source ZIP differs from checkout")

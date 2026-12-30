@@ -1,0 +1,4 @@
+interface:
+  display_name: "MiniPilot"
+  short_description: "Run WeChat Mini Program simulator acceptance tests"
+  default_prompt: "Use $minipilot to verify this mini program in the simulator and report the evidence."

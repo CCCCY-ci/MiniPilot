@@ -1,0 +1,20 @@
+[
+  ["assert","exists","#pad"],
+  ["fill","#name","MiniPilot"],
+  ["value","#name"],
+  ["assert","data","name","\"MiniPilot\""],
+  ["style","#pad","background-color"],
+  ["attr","#pad","id"],
+  ["longpress","#pad"],
+  ["assert","data","holds","1"],
+  ["tap","80","110"],
+  ["assert","data","taps","1"],
+  ["swipe","#pad","left"],
+  ["drag","#pad","60","115","200","115","250"],
+  ["assert","data","delta","140"],
+  ["mock","network","2g"],
+  ["click","#net"],
+  ["assert","data","network","\"2g\""],
+  ["mock","network","restore"],
+  ["screenshot","gestures.png"]
+]

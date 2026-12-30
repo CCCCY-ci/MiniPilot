@@ -1,0 +1,1 @@
+[["wait","#root"],["fill","#name","Agent"],["click","#add"],["scroll","#list","450"],["snapshot","#count"],["data"],["screenshot","smoke.png"]]

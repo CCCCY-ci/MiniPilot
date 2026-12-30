@@ -1,0 +1,10 @@
+Page({
+ data:{taps:0,holds:0,moves:0,delta:0,network:"",name:""},
+ edit(e){this.setData({name:e.detail.value})},
+ tap(){this.setData({taps:this.data.taps+1})},
+ hold(){this.setData({holds:this.data.holds+1})},
+ start(e){this.x=e.touches.length?e.touches[0].clientX:0;this.setData({moves:0,delta:0})},
+ move(e){this.setData({moves:this.data.moves+1,delta:e.touches[0].clientX-this.x})},
+ end(e){this.setData({ended:true})},
+ probe(){wx.getNetworkType({success:r=>this.setData({network:r.networkType})})}
+})
