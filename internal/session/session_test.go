@@ -1,7 +1,9 @@
 package session
 
 import (
+	"bytes"
 	"encoding/json"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -13,6 +15,30 @@ import (
 
 	"minipilot/internal/ipc"
 )
+
+func TestRequestFraming(t *testing.T) {
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(request{Steps: [][]string{{"page"}, {"page"}}}); err != nil {
+		t.Fatal(err)
+	}
+	line := buf.Bytes()
+	wire := append(bytes.Clone(line), 1)
+	for split := 0; split <= len(wire); split++ {
+		stream := io.MultiReader(bytes.NewReader(wire[:split]), bytes.NewReader(wire[split:]))
+		var r request
+		acks, err := readRequest(stream, &r)
+		if err != nil || len(r.Steps) != 2 {
+			t.Fatalf("split %d: %v", split, err)
+		}
+		got, err := io.ReadAll(acks)
+		if err != nil || !bytes.Equal(got, []byte{1}) {
+			t.Fatalf("split %d: ack %v, error %v", split, got, err)
+		}
+	}
+	if _, err := readRequest(bytes.NewReader(line[:len(line)-1]), &request{}); err == nil {
+		t.Fatal("accepted a truncated frame")
+	}
+}
 
 func TestReuseAndLostClick(t *testing.T) {
 	var taps atomic.Int32

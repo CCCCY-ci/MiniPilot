@@ -87,10 +87,29 @@ func (d *daemon) drop() {
 	}
 }
 
+// The client sends one JSON line, then a byte per acknowledged step. A stream
+// read can end exactly at '}', leaving the newline for the next read.
+func readRequest(in io.Reader, r *request) (io.Reader, error) {
+	dec := json.NewDecoder(io.LimitReader(in, 8<<20))
+	if err := dec.Decode(r); err != nil {
+		return nil, err
+	}
+	rest := io.MultiReader(dec.Buffered(), in)
+	var end [1]byte
+	if _, err := io.ReadFull(rest, end[:]); err != nil {
+		return nil, err
+	}
+	if end[0] != '\n' {
+		return nil, errors.New("missing session request terminator")
+	}
+	return rest, nil
+}
+
 func (d *daemon) handle(c net.Conn) bool {
 	c.SetDeadline(time.Now().Add(2 * time.Second))
 	var r request
-	if json.NewDecoder(io.LimitReader(c, 8<<20)).Decode(&r) != nil {
+	acks, err := readRequest(c, &r)
+	if err != nil {
 		return false
 	}
 	if time.Until(r.End) <= 0 || time.Until(r.End) > time.Hour {
@@ -174,7 +193,7 @@ func (d *daemon) handle(c net.Conn) bool {
 	for i, s := range r.Steps {
 		if i > 0 {
 			var ack [1]byte
-			if _, err := io.ReadFull(c, ack[:]); err != nil || ack[0] != 1 {
+			if _, err := io.ReadFull(acks, ack[:]); err != nil || ack[0] != 1 {
 				return false
 			}
 		}
