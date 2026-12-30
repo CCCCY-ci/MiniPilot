@@ -19,6 +19,33 @@ One screenshot request produces two files. `raw.png` shows the simulator as rend
 
 ## Install
 
+### Let your agent install MiniPilot
+
+Copy this prompt into an agent with terminal and download access on the machine where you want to run MiniPilot.
+
+```text
+Install MiniPilot for me from https://github.com/CCCCY-ci/MiniPilot/releases/latest.
+
+1. Detect my OS and CPU architecture. Download the matching binary archive
+   and the file ending in -SHA256SUMS.txt from the same release. Verify
+   the archive's SHA-256 before extraction. Stop if verification fails.
+2. Extract into a fresh directory. Use the executable in minipilot/bin
+   (minipilot.exe on Windows, minipilot elsewhere) and run its version command.
+3. If you are Codex, Claude Code, or Cursor, use codex, claude, or cursor
+   respectively as TARGET. Run the extracted executable with these arguments:
+     skill install TARGET
+     skill doctor TARGET
+   Confirm that "matches" is true. Ask before replacing an existing skill.
+4. For any other agent, keep the CLI in a user-local directory and tell me
+   its full path. Skip skill installation.
+5. Report the version, installation path, and verification result.
+   Leave my projects, global PATH, and MCP settings unchanged.
+```
+
+After a successful skill install, start a new agent session and [try a simulator task](#try-it-in-codex). Other agents can invoke the CLI by its full path.
+
+### Install manually
+
 Download the archive for the machine running MiniPilot. Extract it into its own directory. Each archive includes the CLI, agent skill, sample projects, and documentation.
 
 | Platform | x64 | ARM64 |
